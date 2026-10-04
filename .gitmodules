@@ -1,0 +1,3 @@
+[submodule "kutt"]
+	path = submodules/kutt
+	url = git@github.com:thedevs-network/kutt.git

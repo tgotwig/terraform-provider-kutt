@@ -1,0 +1,18 @@
+name: terraform-provider-kutt-local
+
+services:
+  kutt:
+    build:
+      context: ../submodules/kutt
+    ports:
+      - "3000:3000"
+    environment: # https://github.com/thedevs-network/kutt#configuration
+      DB_FILENAME: /var/lib/kutt/data.sqlite
+      JWT_SECRET: ${KUTT_JWT_SECRET}
+    volumes:
+      - kutt_db:/var/lib/kutt
+      - kutt_custom:/kutt/custom
+
+volumes:
+  kutt_db:
+  kutt_custom:
