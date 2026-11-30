@@ -1,6 +1,30 @@
 # terraform-provider-kutt
 
-Inofficial Terraform provider for [Kutt](https://github.com/thedevs-network/kutt), to run it locally:
+Inofficial Terraform provider for [Kutt](https://github.com/thedevs-network/kutt).
+
+## 📦 Usage
+
+```terraform
+terraform {
+  required_providers {
+    kutt = {
+      source  = "tgotwig/kutt"
+      version = "~> 0.1"
+    }
+  }
+}
+
+provider "kutt" {
+  endpoint = "https://kutt.to"
+  api_key  = var.kutt_api_key
+}
+```
+
+See [docs/](docs/) for all resources and data sources.
+
+## 🛠️ Development
+
+To run it locally:
 
 1. Copy `docker/.env.example` to `docker/.env`, set `KUTT_JWT_SECRET` to a random value, and run `task docker:up`.
 2. Open `http://localhost:3000`, create or sign in to a Kutt user, and copy its API key from Settings.
