@@ -1,8 +1,7 @@
 # 🔐 secrets and state, ignored in any folder
 .env
 *.auto.tfvars
-*.tfstate
-*.tfstate.*
+*.tfstate*
 .terraform/
 .terraform.lock.hcl
 crash.log
