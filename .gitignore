@@ -7,4 +7,4 @@
 crash.log
 
 # provider binary built by `task tofu:build`
-dev/tofu/providers/
+dev/tofu/provider/
