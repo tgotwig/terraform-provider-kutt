@@ -1,7 +1,7 @@
-docker/.env
-tofu/.auto.tfvars
-tofu/.terraform.lock.hcl
-tofu/.terraform/
-tofu/crash.log
-tofu/providers/
-tofu/terraform.tfstate*
+dev/docker/.env
+dev/tofu/.auto.tfvars
+dev/tofu/.terraform.lock.hcl
+dev/tofu/.terraform/
+dev/tofu/crash.log
+dev/tofu/providers/
+dev/tofu/terraform.tfstate*

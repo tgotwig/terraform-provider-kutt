@@ -1,4 +1,4 @@
-package main
+package provider
 
 import (
 	"context"
@@ -8,23 +8,27 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/tgotwig/terraform-provider-kutt/api"
+	"github.com/tgotwig/terraform-provider-kutt/internal/api"
 )
 
 var _ provider.Provider = (*kuttProvider)(nil)
 
-type kuttProvider struct{}
+type kuttProvider struct {
+	version string
+}
 
 type providerModel struct {
 	Endpoint types.String `tfsdk:"endpoint"`
 	APIKey   types.String `tfsdk:"api_key"`
 }
 
-func NewProvider() provider.Provider { return &kuttProvider{} }
+func New(version string) func() provider.Provider {
+	return func() provider.Provider { return &kuttProvider{version: version} }
+}
 
 func (p *kuttProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
 	resp.TypeName = "kutt"
-	resp.Version = version
+	resp.Version = p.version
 }
 
 func (p *kuttProvider) Schema(_ context.Context, _ provider.SchemaRequest, resp *provider.SchemaResponse) {

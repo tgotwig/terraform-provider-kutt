@@ -1,7 +1,7 @@
 version: '3'
 tasks:
   init: task build && tofu providers lock -fs-mirror=providers registry.terraform.io/tgotwig/kutt && tofu init -upgrade -plugin-dir=providers
-  build: cd .. && plugin_dir=tofu/providers/registry.terraform.io/tgotwig/kutt/0.0.1/$(go env GOOS)_$(go env GOARCH) && mkdir -p "$plugin_dir" && go build -ldflags="-X=main.version=0.0.1" -o "$plugin_dir/terraform-provider-kutt_v0.0.1" .
+  build: cd ../.. && plugin_dir=dev/tofu/providers/registry.terraform.io/tgotwig/kutt/0.0.1/$(go env GOOS)_$(go env GOARCH) && mkdir -p "$plugin_dir" && go build -ldflags="-X=main.version=0.0.1" -o "$plugin_dir/terraform-provider-kutt_v0.0.1" .
   plan: task init && tofu plan
   apply: task init && tofu apply
   destroy: task init && tofu destroy
