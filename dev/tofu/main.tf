@@ -7,7 +7,7 @@ terraform {
   }
 }
 
-# Set kutt_api_key in tofu/.auto.tfvars; OpenTofu loads it automatically.
+# Set kutt_api_key in dev/tofu/.auto.tfvars; OpenTofu loads it automatically.
 variable "kutt_api_key" {
   type        = string
   sensitive   = true
