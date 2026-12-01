@@ -1,4 +1,4 @@
-package main
+package provider
 
 import (
 	"context"
@@ -7,7 +7,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/tgotwig/terraform-provider-kutt/api"
+	"github.com/tgotwig/terraform-provider-kutt/internal/api"
 )
 
 var _ datasource.DataSource = (*userDataSource)(nil)

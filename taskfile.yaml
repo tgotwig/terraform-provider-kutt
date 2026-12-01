@@ -2,12 +2,12 @@ version: '3'
 tasks:
   default: go test ./...
   build: go build ./...
-  fmt: gofmt -w *.go api/*.go
-  tokei: tokei --exclude submodules/kutt .
+  fmt: go fmt ./...
+  tokei: tokei --exclude submodule/kutt .
 includes:
   docker:
-    taskfile: ./docker/Taskfile.yaml
-    dir: ./docker
+    taskfile: ./dev/docker/taskfile.yaml
+    dir: ./dev/docker
   tofu:
-    taskfile: ./tofu/Taskfile.yaml
-    dir: ./tofu
+    taskfile: ./dev/tofu/taskfile.yaml
+    dir: ./dev/tofu

@@ -1,7 +1,10 @@
-docker/.env
-tofu/.auto.tfvars
-tofu/.terraform.lock.hcl
-tofu/.terraform/
-tofu/crash.log
-tofu/providers/
-tofu/terraform.tfstate*
+# 🔐 secrets and state, ignored in any folder
+.env
+*.auto.tfvars
+*.tfstate*
+.terraform/
+.terraform.lock.hcl
+crash.log
+
+# provider binary built by `task tofu:build`
+dev/tofu/providers/

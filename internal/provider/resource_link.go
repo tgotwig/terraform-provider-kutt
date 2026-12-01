@@ -1,4 +1,4 @@
-package main
+package provider
 
 import (
 	"context"
@@ -13,7 +13,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
-	"github.com/tgotwig/terraform-provider-kutt/api"
+	"github.com/tgotwig/terraform-provider-kutt/internal/api"
 )
 
 var _ resource.Resource = (*linkResource)(nil)

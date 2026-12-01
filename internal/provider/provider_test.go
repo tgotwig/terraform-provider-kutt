@@ -1,4 +1,4 @@
-package main
+package provider
 
 import (
 	"context"
@@ -14,7 +14,7 @@ import (
 
 func TestProviderSchemasValidate(t *testing.T) {
 	ctx := context.Background()
-	instance := NewProvider()
+	instance := New("test")()
 	var providerSchema provider.SchemaResponse
 	instance.Schema(ctx, provider.SchemaRequest{}, &providerSchema)
 	if diags := providerSchema.Schema.ValidateImplementation(ctx); diags.HasError() {

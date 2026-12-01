@@ -3,7 +3,7 @@ name: terraform-provider-kutt-local
 services:
   kutt:
     build:
-      context: ../submodules/kutt
+      context: ../../submodule/kutt
     ports:
       - "3000:3000"
     environment: # https://github.com/thedevs-network/kutt#configuration
