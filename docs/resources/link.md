@@ -14,7 +14,7 @@ resource "kutt_link" "example" {
 ## Argument Reference
 
 - `target` (String, Required) — Destination URL.
-- `custom_url` (String, Optional) — Short-link path. Omit to let Kutt generate one. Removing a configured custom path replaces the link.
+- `custom_endpoint` (String, Optional) — Part of the short link after the domain, such as `docs` in `https://kutt.it/docs`. Omit to let Kutt generate one. Removing a configured custom endpoint replaces the link.
 - `description` (String, Optional) — Link description. Removing a configured description replaces the link.
 - `expire_in` (String, Optional) — Expiration duration accepted by Kutt, such as `7 days`. Removing an existing expiration is not supported by Kutt.
 - `password` (String, Optional, Sensitive) — Password protecting the link.

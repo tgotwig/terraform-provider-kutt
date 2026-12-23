@@ -64,7 +64,7 @@ func TestRemovalPlanModifiers(t *testing.T) {
 	}
 }
 
-func TestLinkUpdateNeededForImportedCustomURL(t *testing.T) {
+func TestLinkUpdateNeededForImportedCustomEndpoint(t *testing.T) {
 	state := linkResourceModel{
 		ID:          types.StringValue("link-id"),
 		Target:      types.StringValue("https://example.com"),
@@ -79,7 +79,7 @@ func TestLinkUpdateNeededForImportedCustomURL(t *testing.T) {
 		Domain:      types.StringNull(),
 	}
 	plan := state
-	plan.CustomURL = types.StringValue("existing-path")
+	plan.CustomEndpoint = types.StringValue("existing-path")
 
 	if linkUpdateNeeded(plan, state) {
 		t.Fatal("matching imported target and short path should not call the Kutt API")
@@ -100,13 +100,13 @@ func TestLinkUpdateNeededForImportedCustomURL(t *testing.T) {
 
 func TestLinkUpdateNeededForChangedTargetOrShortPath(t *testing.T) {
 	state := linkResourceModel{
-		Target:      types.StringValue("https://example.com"),
-		Address:     types.StringValue("existing-path"),
-		CustomURL:   types.StringNull(),
-		ExpireIn:    types.StringNull(),
-		Password:    types.StringNull(),
-		Domain:      types.StringNull(),
-		Description: types.StringNull(),
+		Target:         types.StringValue("https://example.com"),
+		Address:        types.StringValue("existing-path"),
+		CustomEndpoint: types.StringNull(),
+		ExpireIn:       types.StringNull(),
+		Password:       types.StringNull(),
+		Domain:         types.StringNull(),
+		Description:    types.StringNull(),
 	}
 
 	changedTarget := state
@@ -116,7 +116,7 @@ func TestLinkUpdateNeededForChangedTargetOrShortPath(t *testing.T) {
 	}
 
 	changedPath := state
-	changedPath.CustomURL = types.StringValue("new-path")
+	changedPath.CustomEndpoint = types.StringValue("new-path")
 	if !linkUpdateNeeded(changedPath, state) {
 		t.Fatal("a changed short path should call the Kutt API")
 	}

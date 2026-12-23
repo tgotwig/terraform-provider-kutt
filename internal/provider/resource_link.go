@@ -23,18 +23,18 @@ var _ resource.ResourceWithImportState = (*linkResource)(nil)
 type linkResource struct{ client *api.Client }
 
 type linkResourceModel struct {
-	ID          types.String `tfsdk:"id"`
-	Target      types.String `tfsdk:"target"`
-	CustomURL   types.String `tfsdk:"custom_url"`
-	Address     types.String `tfsdk:"address"`
-	Description types.String `tfsdk:"description"`
-	ExpireIn    types.String `tfsdk:"expire_in"`
-	Password    types.String `tfsdk:"password"`
-	Domain      types.String `tfsdk:"domain"`
-	Link        types.String `tfsdk:"link"`
-	CreatedAt   types.String `tfsdk:"created_at"`
-	UpdatedAt   types.String `tfsdk:"updated_at"`
-	VisitCount  types.Int64  `tfsdk:"visit_count"`
+	ID             types.String `tfsdk:"id"`
+	Target         types.String `tfsdk:"target"`
+	CustomEndpoint types.String `tfsdk:"custom_endpoint"`
+	Address        types.String `tfsdk:"address"`
+	Description    types.String `tfsdk:"description"`
+	ExpireIn       types.String `tfsdk:"expire_in"`
+	Password       types.String `tfsdk:"password"`
+	Domain         types.String `tfsdk:"domain"`
+	Link           types.String `tfsdk:"link"`
+	CreatedAt      types.String `tfsdk:"created_at"`
+	UpdatedAt      types.String `tfsdk:"updated_at"`
+	VisitCount     types.Int64  `tfsdk:"visit_count"`
 }
 
 func newLinkResource() resource.Resource { return &linkResource{} }
@@ -47,10 +47,10 @@ func (r *linkResource) Schema(_ context.Context, _ resource.SchemaRequest, resp 
 	resp.Schema = schema.Schema{Attributes: map[string]schema.Attribute{
 		"id":     schema.StringAttribute{Computed: true, Description: "Kutt link UUID."},
 		"target": schema.StringAttribute{Required: true, Description: "Destination URL."},
-		"custom_url": schema.StringAttribute{
+		"custom_endpoint": schema.StringAttribute{
 			Optional:      true,
-			Description:   "Short-link path. Omit to let Kutt generate one. Removing an existing custom path replaces the link.",
-			PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplaceIf(stringRemovedRequiresReplacement, "Replaces the link when its custom path is removed.", "Replaces the link when its custom path is removed because Kutt cannot clear a custom path through its API.")},
+			Description:   "Part of the short link after the domain, for example docs in https://kutt.it/docs. Omit to let Kutt generate one. Removing an existing custom endpoint replaces the link.",
+			PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplaceIf(stringRemovedRequiresReplacement, "Replaces the link when its custom endpoint is removed.", "Replaces the link when its custom endpoint is removed because Kutt cannot clear a custom endpoint through its API.")},
 		},
 		"address": schema.StringAttribute{Computed: true, Description: "Short-link path generated or assigned by Kutt."},
 		"description": schema.StringAttribute{
@@ -99,7 +99,7 @@ func (r *linkResource) Create(ctx context.Context, req resource.CreateRequest, r
 		return
 	}
 	input := map[string]any{"target": model.Target.ValueString()}
-	putOptional(input, "customurl", model.CustomURL)
+	putOptional(input, "customurl", model.CustomEndpoint)
 	putOptional(input, "description", model.Description)
 	putOptional(input, "expire_in", model.ExpireIn)
 	putOptional(input, "password", model.Password)
@@ -149,7 +149,7 @@ func (r *linkResource) Update(ctx context.Context, req resource.UpdateRequest, r
 		return
 	}
 	input := map[string]any{"target": plan.Target.ValueString()}
-	putOptional(input, "address", plan.CustomURL)
+	putOptional(input, "address", plan.CustomEndpoint)
 	putOptional(input, "description", plan.Description)
 	if !plan.ExpireIn.Equal(state.ExpireIn) {
 		if plan.ExpireIn.IsNull() || plan.ExpireIn.ValueString() == "" {
@@ -179,11 +179,11 @@ func linkUpdateNeeded(plan, state linkResourceModel) bool {
 		!targetsEquivalentToKutt(plan.Target.ValueString(), state.Target.ValueString()) {
 		return true
 	}
-	if plan.CustomURL.IsUnknown() || plan.Description.IsUnknown() {
+	if plan.CustomEndpoint.IsUnknown() || plan.Description.IsUnknown() {
 		return true
 	}
-	if !plan.CustomURL.IsNull() && plan.CustomURL.ValueString() != "" &&
-		(state.Address.IsNull() || state.Address.IsUnknown() || plan.CustomURL.ValueString() != state.Address.ValueString()) {
+	if !plan.CustomEndpoint.IsNull() && plan.CustomEndpoint.ValueString() != "" &&
+		(state.Address.IsNull() || state.Address.IsUnknown() || plan.CustomEndpoint.ValueString() != state.Address.ValueString()) {
 		return true
 	}
 	if !plan.Description.IsNull() && plan.Description.ValueString() != "" &&
@@ -226,8 +226,8 @@ func putOptional(input map[string]any, key string, value types.String) {
 func modelFromAPI(model *linkResourceModel, link api.Link) {
 	model.ID = types.StringValue(link.ID)
 	model.Address = types.StringValue(link.Address)
-	if !model.CustomURL.IsNull() && model.CustomURL.ValueString() != "" && strings.TrimSpace(model.CustomURL.ValueString()) != link.Address {
-		model.CustomURL = types.StringValue(link.Address)
+	if !model.CustomEndpoint.IsNull() && model.CustomEndpoint.ValueString() != "" && strings.TrimSpace(model.CustomEndpoint.ValueString()) != link.Address {
+		model.CustomEndpoint = types.StringValue(link.Address)
 	}
 	if model.Target.IsNull() || !targetsEquivalentToKutt(model.Target.ValueString(), link.Target) {
 		model.Target = types.StringValue(link.Target)
