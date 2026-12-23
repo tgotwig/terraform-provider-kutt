@@ -11,7 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- release files can be downloaded again, signed with the new key `8D255C780BE4C4C7`; the files of 0.1.0 and 0.2.0 are gone, use 0.2.1
+- release files can be downloaded again, signed with the new key `8D255C780BE4C4C7`; the files of 0.1.0 and 0.2.0 were built again from the same code
 
 ## [0.2.0] - 2026-12-23
 
